@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faceless Instagram Blueprint — @ghostizia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #050505;
+    --near-black: #0d0d0d;
+    --surface: #111111;
+    --surface2: #181818;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --white: #FAFAF8;
+    --white70: rgba(250,250,248,0.7);
+    --white40: rgba(250,250,248,0.4);
+    --white15: rgba(250,250,248,0.08);
+    --accent: #C8F04A;
+    --accent2: #A8D93A;
+    --accent-dim: rgba(200,240,74,0.12);
+    --accent-dim2: rgba(200,240,74,0.06);
+    --purple: #9B59FF;
+    --purple-dim: rgba(155,89,255,0.12);
+    --rose: #FF5E7D;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    --font-italic: 'Playfair Display', serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ── HEADER BADGE ── */
+  .top-bar {
+    padding: 16px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .handle {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--white40);
+    text-transform: uppercase;
+  }
+  .badge-launch {
+    background: var(--accent);
+    color: var(--black);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 0 60px;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 12vw, 128px);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .hero-title span.accent-word {
+    color: var(--accent);
+    display: block;
+  }
+  .hero-title span.outline-word {
+    -webkit-text-stroke: 1px rgba(250,250,248,0.25);
+    color: transparent;
+    display: block;
+  }
+  .hero-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--white70);
+    max-width: 520px;
+    margin: 28px 0 40px;
+    line-height: 1.75;
+  }
+  .hero-sub em {
+    font-family: var(--font-italic);
+    color: var(--white);
+    font-style: italic;
+  }
+
+  /* ── PRICING STRIP ── */
+  .price-strip {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .price-main {
+    font-family: var(--font-display);
+    font-size: 56px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .price-full {
+    font-size: 22px;
+    color: var(--white40);
+    text-decoration: line-through;
+    font-weight: 300;
+    font-family: var(--font-display);
+  }
+  .price-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white40);
+    font-weight: 500;
+  }
+
+  /* ── CTA BUTTON ── */
+  .cta-group { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-primary .arrow { font-size: 16px; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white40);
+    text-decoration: none;
+    gap: 6px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: color 0.2s;
+    letter-spacing: 0.04em;
+  }
+  .btn-ghost:hover { color: var(--white); }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 60px 0;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--white40);
+    font-weight: 600;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── INCOME PILLARS ── */
+  .pillars-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: 60px;
+  }
+  .pillar {
+    background: var(--surface);
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pillar::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .pillar:hover::before { transform: scaleX(1); }
+  .pillar-num {
+    font-family: var(--font-display);
+    font-size: 40px;
+    color: var(--border2);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .pillar-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+  .pillar-desc {
+    font-size: 12px;
+    color: var(--white40);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── CHAPTER LIST ── */
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .chapter {
+    background: var(--surface);
+    padding: 24px;
+    display: flex;
+    gap: 18px;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .chapter:hover { background: var(--surface2); }
+  .chapter-num {
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--accent-dim);
+    line-height: 1;
+    min-width: 32px;
+    transition: color 0.2s;
+  }
+  .chapter:hover .chapter-num { color: var(--accent); }
+  .chapter-body {}
+  .chapter-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+    line-height: 1.35;
+  }
+  .chapter-desc {
+    font-size: 11px;
+    color: var(--white40);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── BONUS CARDS ── */
+  .bonus-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .bonus-card {
+    background: var(--accent-dim2);
+    border: 1px solid rgba(200,240,74,0.15);
+    border-radius: 8px;
+    padding: 22px 20px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .bonus-card:hover {
+    background: var(--accent-dim);
+    border-color: rgba(200,240,74,0.3);
+  }
+  .bonus-icon {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+  .bonus-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+  .bonus-desc {
+    font-size: 11px;
+    color: var(--white40);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── STAT ROW ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin: 40px 0;
+  }
+  .stat {
+    background: var(--surface);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 40px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--white40);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+
+  /* ── ROADMAP ── */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: 60px;
+  }
+  .month {
+    background: var(--surface);
+    padding: 28px 24px;
+    position: relative;
+  }
+  .month-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .month-goal {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .month-tasks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .month-tasks li {
+    font-size: 12px;
+    color: var(--white40);
+    font-weight: 300;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .month-tasks li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 10px;
+    top: 1px;
+  }
+
+  /* ── FINAL CTA BLOCK ── */
+  .final-cta {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 56px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin: 60px 0;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%; transform: translateX(-50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(200,240,74,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .final-cta-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .final-cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 7vw, 72px);
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .final-cta-sub {
+    font-size: 14px;
+    color: var(--white40);
+    font-weight: 300;
+    max-width: 420px;
+    margin: 0 auto 36px;
+    line-height: 1.75;
+  }
+  .guarantee {
+    font-size: 12px;
+    color: var(--white40);
+    margin-top: 18px;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-handle {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .footer-niche {
+    font-size: 12px;
+    color: var(--white40);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+  .footer-year {
+    font-family: var(--font-display);
+    font-size: 15px;
+    color: var(--white40);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── DIFF TABLE ── */
+  .diff-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 60px;
+  }
+  .diff-col {
+    background: var(--surface);
+    padding: 28px 28px;
+  }
+  .diff-col-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--white40);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .diff-col.this .diff-col-label { color: var(--accent); }
+  .diff-point {
+    font-size: 13px;
+    color: var(--white70);
+    font-weight: 400;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+  }
+  .diff-point:last-child { border-bottom: none; }
+  .diff-point .icon { color: var(--white40); font-size: 11px; margin-top: 2px; }
+  .diff-col.this .diff-point .icon { color: var(--accent); }
+
+  /* ── MEDIA ── */
+  @media (max-width: 640px) {
+    .pillars-row { grid-template-columns: 1fr; }
+    .chapter-grid { grid-template-columns: 1fr; }
+    .bonus-grid { grid-template-columns: 1fr 1fr; }
+    .stat-row { grid-template-columns: 1fr 1fr; }
+    .roadmap { grid-template-columns: 1fr; }
+    .diff-row { grid-template-columns: 1fr; }
+    .hero-title { font-size: 72px; }
+    .final-cta { padding: 40px 24px; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeSlideUp 0.5s ease both; }
+  .hero-title { animation: fadeSlideUp 0.6s 0.1s ease both; }
+  .hero-sub { animation: fadeSlideUp 0.6s 0.2s ease both; }
+  .price-strip { animation: fadeSlideUp 0.6s 0.3s ease both; }
+  .cta-group { animation: fadeSlideUp 0.6s 0.4s ease both; }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+    margin: 60px 0 0;
+    background: var(--surface);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 22s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    font-family: var(--font-display);
+    font-size: 17px;
+    letter-spacing: 0.08em;
+    color: var(--white40);
+    padding: 0 36px;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .marquee-item span {
+    color: var(--accent);
+    margin-right: 36px;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="container">
+  <div class="top-bar">
+    <span class="handle">@ghostizia · Faceless Wealth</span>
+    <span class="badge-launch">🚀 Launch Price $27</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="container">
+  <section class="hero">
+    <div class="hero-eyebrow">Digital Product · 2026 Edition</div>
+    <h1 class="hero-title">
+      <span>Faceless</span>
+      <span class="accent-word">Instagram</span>
+      <span class="outline-word">Blueprint</span>
+    </h1>
+    <p class="hero-sub">
+      A step-by-step system for building a 0-to-income faceless Instagram page —
+      <em>exactly what your audience is already asking for in your DMs.</em>
+    </p>
+    <div class="price-strip">
+      <div>
+        <div class="price-label">Launch price</div>
+        <div class="price-main">$27</div>
+      </div>
+      <div>
+        <div class="price-label">Full price after launch</div>
+        <div class="price-full">$47</div>
+      </div>
+    </div>
+    <div class="cta-group">
+      <a href="#" class="btn-primary">Get Instant Access <span class="arrow">↗</span></a>
+      <button class="btn-ghost">See what's inside ↓</button>
+    </div>
+  </section>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item"><span>✦</span>10 Chapters</span>
+    <span class="marquee-item"><span>✦</span>30 Reel Scripts</span>
+    <span class="marquee-item"><span>✦</span>ManyChat Template</span>
+    <span class="marquee-item"><span>✦</span>Canva Templates</span>
+    <span class="marquee-item"><span>✦</span>30-Day Calendar</span>
+    <span class="marquee-item"><span>✦</span>B-Roll Sources</span>
+    <span class="marquee-item"><span>✦</span>$500/Month Roadmap</span>
+    <span class="marquee-item"><span>✦</span>DM Automation</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item"><span>✦</span>10 Chapters</span>
+    <span class="marquee-item"><span>✦</span>30 Reel Scripts</span>
+    <span class="marquee-item"><span>✦</span>ManyChat Template</span>
+    <span class="marquee-item"><span>✦</span>Canva Templates</span>
+    <span class="marquee-item"><span>✦</span>30-Day Calendar</span>
+    <span class="marquee-item"><span>✦</span>B-Roll Sources</span>
+    <span class="marquee-item"><span>✦</span>$500/Month Roadmap</span>
+    <span class="marquee-item"><span>✦</span>DM Automation</span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  <!-- STATS -->
+  <div class="stat-row" style="margin-top: 60px;">
+    <div class="stat">
+      <div class="stat-num">10</div>
+      <div class="stat-label">Chapters</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Bonus Resources</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">90</div>
+      <div class="stat-label">Day Roadmap</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">30</div>
+      <div class="stat-label">Ready-to-post Scripts</div>
+    </div>
+  </div>
+
+  <!-- INCOME PILLARS -->
+  <div class="section-label">The 3 income pillars</div>
+  <div class="pillars-row">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <div class="pillar-title">Digital Products</div>
+      <div class="pillar-desc">Your own ebooks, templates, and guides. Keep 100% of every sale.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <div class="pillar-title">Affiliate Marketing</div>
+      <div class="pillar-desc">Earn commissions promoting tools your audience already needs — Canva, Gumroad, automation apps.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <div class="pillar-title">DM Automation</div>
+      <div class="pillar-desc">ManyChat funnels that convert followers to buyers while you sleep. No manual DMs.</div>
+    </div>
+  </div>
+
+  <!-- CHAPTERS -->
+  <div class="section-label">10 chapters · full system</div>
+  <div class="chapter-grid">
+    <div class="chapter">
+      <div class="chapter-num">01</div>
+      <div class="chapter-body">
+        <div class="chapter-title">The Faceless Business Model Explained</div>
+        <div class="chapter-desc">Why faceless beats personal brand in 2026, the 3 income pillars, and why now is the moment to start.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-num">02</div>
+      <div class="chapter-body">
+        <div class="chapter-title">Niche & Identity Setup</div>
+        <div class="chapter-desc">The persona framework — build a character like "James" from @ghostizia. Username, bio, logo in Canva.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-num">03</div>
+      <div class="chapter-body">
+        <div class="chapter-title">Account Architecture</div>
+        <div class="chapter-desc">Bio formula, Beacons vs Stan Store, highlights setup, and the profile structure that converts visitors to followers.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-num">04</div>
+      <div class="chapter-body">
+        <div class="chapter-title">Faceless Content System</div>
+        <div class="chapter-desc">4 content types that work without a face. The 70/20/10 formula. Batch 30 days in one weekend.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-num">05</div>
+      <div class="chapter-body">
+        <div class="chapter-title">Viral Reel Formula</div>
+        <div class="chapter-desc">Hook-body-CTA framework, 20 dark niche hook templates, free B-roll sources, CapCut workflow.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-num">06</div>
+      <div class="chapter-body">
+        <div class="chapter-title">Instagram Algorithm Decoded</div>
+        <div class="chapter-desc">How the algo treats faceless pages, the 48-hour engagement window, hashtags in 2026, explore page triggers.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-num">07</div>
+      <div class="chapter-body">
+        <div class="chapter-title">Your First Digital Product in 48 Hours</div>
+        <div class="chapter-desc">Create with AI in one day, price it $17–$47, write a Gumroad listing that converts. 10 proven product ideas included.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-num">08</div>
+      <div class="chapter-body">
+        <div class="chapter-title">DM Funnel & ManyChat Automation</div>
+        <div class="chapter-desc">Comment-to-DM funnel setup. Free ManyChat walkthrough. The 3-message sequence that turns followers into buyers.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-num">09</div>
+      <div class="chapter-body">
+        <div class="chapter-title">Affiliate Marketing for Faceless Pages</div>
+        <div class="chapter-desc">Best programs for the wealth niche. How to promote without looking spammy. Combine affiliate + product income.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-num">10</div>
+      <div class="chapter-body">
+        <div class="chapter-title">Scale to $500/Month — 90-Day Roadmap</div>
+        <div class="chapter-desc">Month-by-month milestones. Exact daily time investment. Built for a 30 min/day system.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- 90-DAY ROADMAP -->
+  <div class="section-label">90-Day roadmap</div>
+  <div class="roadmap">
+    <div class="month">
+      <div class="month-label">Month 01 — Foundation</div>
+      <div class="month-goal">Set up & make your first sale</div>
+      <ul class="month-tasks">
+        <li>Niche selection + persona build</li>
+        <li>Account architecture complete</li>
+        <li>First digital product live on Gumroad</li>
+        <li>ManyChat automation activated</li>
+        <li>First sale milestone</li>
+      </ul>
+    </div>
+    <div class="month">
+      <div class="month-label">Month 02 — Compound</div>
+      <div class="month-goal">Content flywheel + list building</div>
+      <ul class="month-tasks">
+        <li>30-day content calendar in motion</li>
+        <li>Email list started from DM funnel</li>
+        <li>First affiliate commission earned</li>
+        <li>Analyse what content hits the explore page</li>
+        <li>First $100+ revenue week</li>
+      </ul>
+    </div>
+    <div class="month">
+      <div class="month-label">Month 03 — Scale</div>
+      <div class="month-goal">Second product + automation</div>
+      <ul class="month-tasks">
+        <li>Second digital product launched</li>
+        <li>Bundle or upsell strategy active</li>
+        <li>Fully automated DM-to-checkout flow</li>
+        <li>30 min/day maintenance system</li>
+        <li>$500/month milestone in reach</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- BONUSES -->
+  <div class="section-label">Bonus materials — feels like $300</div>
+  <div class="bonus-grid">
+    <div class="bonus-card">
+      <div class="bonus-icon">📝</div>
+      <div class="bonus-title">30 Dark Reel Scripts</div>
+      <div class="bonus-desc">Word-for-word scripts in @ghostizia's tone — aspirational, wealth-coded, no face needed.</div>
+    </div>
+    <div class="bonus-card">
+      <div class="bonus-icon">🤖</div>
+      <div class="bonus-title">ManyChat DM Template</div>
+      <div class="bonus-desc">Pre-built 3-message automation sequence. Copy, paste, activate. Immediate results.</div>
+    </div>
+    <div class="bonus-card">
+      <div class="bonus-icon">🎨</div>
+      <div class="bonus-title">10 Canva Reel Templates</div>
+      <div class="bonus-desc">Dark aesthetic templates matching @ghostizia's exact visual style. Edit in minutes.</div>
+    </div>
+    <div class="bonus-card">
+      <div class="bonus-icon">📅</div>
+      <div class="bonus-title">30-Day Content Calendar</div>
+      <div class="bonus-desc">Topic, format, and hook for every single day. Zero guesswork. Just post.</div>
+    </div>
+    <div class="bonus-card">
+      <div class="bonus-icon">✅</div>
+      <div class="bonus-title">Niche Validation Checklist</div>
+      <div class="bonus-desc">10-question checklist to confirm a niche is profitable before you build anything.</div>
+    </div>
+    <div class="bonus-card">
+      <div class="bonus-icon">🎬</div>
+      <div class="bonus-title">B-Roll Source List</div>
+      <div class="bonus-desc">20 free sites with dark, cinematic B-roll matching @ghostizia's aesthetic perfectly.</div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- DIFF vs PINTEREST EBOOK -->
+  <div class="section-label">How this is different from the Pinterest ebook</div>
+  <div class="diff-row">
+    <div class="diff-col">
+      <div class="diff-col-label">Pinterest Money Machine</div>
+      <div class="diff-point"><span class="icon">→</span>Passive traffic system</div>
+      <div class="diff-point"><span class="icon">→</span>Broad audience, general strategy</div>
+      <div class="diff-point"><span class="icon">→</span>No DM automation chapter</div>
+      <div class="diff-point"><span class="icon">→</span>Lower implementation depth</div>
+      <div class="diff-point"><span class="icon">→</span>$17–$27 positioning</div>
+    </div>
+    <div class="diff-col this">
+      <div class="diff-col-label">Faceless Instagram Blueprint</div>
+      <div class="diff-point"><span class="icon">✦</span>Complete Instagram business from scratch</div>
+      <div class="diff-point"><span class="icon">✦</span>Targets @ghostizia's audience specifically — dark aesthetic, aspirational, wealth framing</div>
+      <div class="diff-point"><span class="icon">✦</span>Full ManyChat DM automation chapter — alone justifies the price</div>
+      <div class="diff-point"><span class="icon">✦</span>Templates, scripts, walkthrough — heavy implementation</div>
+      <div class="diff-point"><span class="icon">✦</span>$37–$47 justified. The buyer wants to build exactly what @ghostizia is.</div>
+    </div>
+  </div>
+
+  <!-- FINAL CTA -->
+  <div class="final-cta">
+    <div class="final-cta-eyebrow">Limited Launch Price</div>
+    <div class="final-cta-title">
+      START FACELESS.<br>START NOW.
+    </div>
+    <p class="final-cta-sub">
+      This is the exact system @ghostizia uses. At $27, it's priced so your followers can't say no. Goes to $47 after launch.
+    </p>
+    <a href="#" class="btn-primary" style="font-size: 15px; padding: 18px 40px;">
+      Get Instant Access for $27 <span class="arrow">↗</span>
+    </a>
+    <p class="guarantee">✦ Instant digital delivery · No face required · Works in any faceless wealth niche</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <div class="footer-handle">@ghostizia</div>
+      <div class="footer-niche">Faceless Wealth · Digital Products</div>
+    </div>
+    <div class="footer-year">2026</div>
+  </div>
+
+</div>
+
+</body>
+</html>
